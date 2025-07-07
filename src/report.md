@@ -76,11 +76,40 @@ ping 128.0.0.1
 ---
 
 #### 1.3. Tarmoqlar diapazonlari va segmentlari  
-##### Aniqlang va hisobotga yozing:  
-##### 1) Quyidagi IP-lardan qaysilarini jamoat (ommaviy) sifatida, qaysilarini esa faqat shaxsiy sifatida ishlatish mumkin: *10.0.0.45*, *134.43.0.2*, *192.168.4.2*, *172.20.250.4*, *172.0.2.1*, *192.172.0.1*, *172.68.0.2*, *172.16.255.255*, *10.10.10.10*, *192.169.168.1*  
-##### 2) *10.10.0.0/18* tarmog‘ida quyidagi IP-manzillardan qaysilari shlyuz manzili bo‘lishi mumkin: *10.0.0.1*, *10.10.0.2*, *10.10.10.10*, *10.10.100.1*, *10.10.1.255*  
 
+##### 1) Quyidagi IP-lardan qaysilarini jamoat (ommaviy) sifatida, qaysilarini esa faqat shaxsiy sifatida ishlatish mumkin: *10.0.0.45*, *134.43.0.2*, *192.168.4.2*, *172.20.250.4*, *172.0.2.1*, *192.172.0.1*, *172.68.0.2*, *172.16.255.255*, *10.10.10.10*, *192.169.168.1*  
+##### 2) *10.10.0.0/18* tarmog‘ida quyidagi IP-manzillardan qaysilari shlyuz manzili bo‘lishi mumkin: *10.0.0.1*, *10.10.0.2*, *10.10.10.10*, *10.10.100.1*, *10.10.1.255*    
+
+---
+1)   
+10.0.0.0 - 10.255.255.255 (10.0.0.0/8)   
+172.16.0.0 - 172.31.255.255 (172.16.0.0/12)   
+192.168.0.0 - 192.168.255.255 (192.168.0.0/16)   
+Bundan tashqari, boshqa manzillar odatda jamoat (ommaviy) sifatida ishlatiladi, lekin ba'zi maxsus    diapazonlar (masalan, 172.0.0.0/12 tashqarisidagi 172.x.x.x manzillari) ham jamoat bo'lishi mumkin.    
+    
+IP manzillarni tahlil qilish:     
+---
+
+2)
+ Tarmoq manzili: 10.10.0.0/18
+Subnet maskasi: /18 = 255.255.192.0
+Diapazon:
+Birinchi manzil (tarmoq manzili): 10.10.0.0
+Oxirgi manzil (broadcast): 10.10.63.255
+Foydalaniladigan manzillar: 10.10.0.1 - 10.10.63.254
+Shlyuz (gateway) manzili odatda tarmoqning birinchi yoki oxirgi foydalaniladigan manzillaridan biri sifatida tanlanadi (masalan, 10.10.0.1 yoki 10.10.63.254), lekin texnik jihatdan tarmoq ichidagi istalgan foydalaniladigan manzil shlyuz sifatida ishlatilishi mumkin (tarmoq va broadcast manzillari bundan mustasno).
+
+IP manzillarni tekshirish:
+10.0.0.1: 10.10.0.0/18 tarmog‘idan tashqarida, shlyuz bo‘lishi mumkin emas.
+10.10.0.2: 10.10.0.0/18 ichida, shlyuz bo‘lishi mumkin.
+10.10.10.10: 10.10.0.0/18 ichida, shlyuz bo‘lishi mumkin.
+10.10.100.1: 10.10.0.0/18 tarmog‘idan tashqarida (100 > 63), shlyuz bo‘lishi mumkin emas.
+10.10.1.255: 10.10.0.0/18 ichida, shlyuz bo‘lishi mumkin.
+
+
+---
 ## Part 2. Ikki mashina o'rtasida statik marshrutizatsiya
+
 
 `-` Keling, statik marshrutlash yordamida ikkita mashinani qanday ulashni aniqlaylik.
 
