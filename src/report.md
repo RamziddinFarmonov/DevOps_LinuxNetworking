@@ -110,83 +110,98 @@ IP manzillarni tekshirish:
 ---
 ## Part 2. Ikki mashina o'rtasida statik marshrutizatsiya
 
-
-`-` Keling, statik marshrutlash yordamida ikkita mashinani qanday ulashni aniqlaylik.
-
 **== Topshiriq ==**
-
-##### Ikkita virtual mashinani ishga tushiring (keyingi o‘rinlarda — **ws1** va **ws2**).
+![alt text](screenshoot/part2/1.1.png)
 
 ##### Mavjud tarmoq interfeyslarini ko'rish uchun `ip a` buyrug'idan foydalaning.
-- Hisobotda foydalanilgan buyruqning chaqiruvi va chiqishi bilan skrinshotni joylashtiring. 
+![alt text](screenshoot/part2/1.2.png)
+
 ##### Ikkala mashinada ham ichki tarmoqqa mos keladigan tarmoq interfeysini tavsiflang va quyidagi manzillar va niqoblarni belgilang: ws1 - *192.168.100.10*, niqob /16, ws2 - *172.24.116.8*, niqob /12.
-- Hisobotda har bir mashina uchun o'zgartirilgan *etc/netplan/00-installer-config.yaml* faylining mazmunini o'z ichiga olgan skrinshotlarni joylashtiring.
+![alt text](screenshoot/part2/1.3_ws1.png)
+
+![alt text](screenshoot/part2/1.4_ws2.png)
+
 ##### Tarmoq xizmatini qayta ishga tushirish uchun netplan application buyrug'ini ishga tushiring.
-- Hisobotda foydalanilgan buyruqning chaqiruvi va chiqishi bilan skrinshotni joylashtiring.
+![alt text](screenshoot/part2/1.5_ws1_apply.png)
+
+![alt text](screenshoot/part2/1.6_ws2_apply.png)
 
 #### 2.1. Statik marshrutni qo'lda qo'shish
 ##### `ip r add` kabi buyruq yordamida bir mashinadan ikkinchisiga va orqaga statik marshrut qo'shing.
 ##### Mashinalar orasidagi ulanishni ping qiling.
-- Hisobotda foydalanilgan buyruqlarning chaqiruvi va chiqishi bilan skrinshotni joylashtiring.
+![alt text](screenshoot/part2/1.7_ws1_ipR.png)
+
+![alt text](screenshoot/part2/1.8_ws2_ipR.png)
+
 
 #### 2.2. Saqlash bilan statik marshrut qo'shish
-##### Mashinalarni qayta ishga tushiring.
 ##### */etc/netplan/00-installer-config.yaml fayli yordamida bir mashinadan ikkinchisiga statik marshrut qo'shing.*
-- Hisobotda o'zgartirilgan */etc/netplan/00-installer-config.yaml* faylining mazmunini o'z ichiga olgan skrinshotni joylashtiring.
+![alt text](screenshoot/part2/1.9_ws1.png)
+
+![alt text](screenshoot/part2/1.10_ws2.png)
+
+
 ##### Mashinalar orasidagi ulanishni ping qiling.
-- Hisobotda foydalanilgan buyruqning chaqiruvi va chiqishi bilan skrinshotni joylashtiring.
+![alt text](screenshoot/part2/2.1_ws1.png)
+
+![alt text](screenshoot/part2/2.2_ws2.png)
 
 ## Part 3. **iperf3** utilitasi 
-
-`-` Endi biz ikkita mashinani ulab olganimizdan so’ng, menga javob bering: mashinalar o'rtasida ma'lumot uzatishda eng muhimi nima? 
-
-`-` Ulanish tezligi? 
-
-`-` To’ppa-to'g'ri. Biz buni **iperf3** utilitasi yordamida tekshiramiz.
-
 **== Topshiriq ==**
-
-*Ushbu topshiriqda 2 Qismdagi ws1 va ws2 virtual mashinalaridan foydalaniladi*
-
 #### 3.1. Ulanish tezligi
 ##### O'zgartiring va hisobotga yozing: 8 Mbit / s dan MB / s ga, 100 MB / s dan Kbit ga, 1 Gbit / s dan Mbps ga.
 
+1 byte (B) = 8 bit (b)
+1 kilobit (Kb) = 1000 bit
+1 megabit (Mb) = 1000 Kb = 1 000 000 bit
+1 megabyte (MB) = 8 Mbit
+1 gigabit (Gb) = 1000 Mb
+
+
+| Kiruvchi birlik | O‘zgartirilgan birlik | Javob          |
+| --------------- | --------------------- | -------------- |
+| 8 Mbit/s        | MB/s                  | 1 MB/s         |
+| 100 MB/s        | Kbit/s                | 800,000 Kbit/s |
+| 1 Gbit/s        | Mbps                  | 1000 Mbps      |
+
 #### 3.2. iperf3 utilitasi 
 ##### Ws1 va ws2 o'rtasidagi ulanish tezligini o'lchang.
-- Hisobotda foydalanilgan buyruqlarning chaqiruvi va chiqishi bilan skrinshotlarni joylashtiring.
+![alt text](screenshoot/part3/2.1.png)
+![alt text](screenshoot/part3/2.2.png)
+
 
 ## Part 4. Tarmoqli ekran
-
-`-` Mashinalarni ulagandan so'ng, biz quyidagi vazifaga duch kelamiz: ulanish orqali o'tadigan ma’lumotlarni boshqarish. Bu maqsadda tarmoq ekranlari qo'llaniladi.
-
 **== Topshiriq ==**
-
-*Ishbu topshiriqda 2-qismdagi ws1 va ws2 virtual mashinalaridan foydalanadi*
-
 #### 4.1. iptables utilitasi*
 ##### ws1 va ws2 da fayrvolni imitatsiya qiluvchi */etc/firewall.sh* faylini yarating:
-```shell
-#!/bin/sh
 
 # “filter” (по умолчанию) jadvalida barcha qoidalarni o’chirish.
+
 iptables -F
 iptables -X
-```
+
 ##### Faylga ketma-ket quyidagi qoidalarni qo’shish kerak:
 ##### 1) ws1 da boshida taqiqlovchi qoida va oxirida ruxsat berish qoidasi yozilgan strategiyani qo'llang (bu 4 va 5 ndlarga tegishli).
 ##### 2) ws2 da ruxsat beruvchi qoida boshida va taqiqlovchi qoida oxirida yoziladigan strategiyani qo'llang (bu 4 va bandlarga tegishli).
 ##### 3) 22 (ssh) va 80 (http) portlari uchun mashinalarda ochiq kirish.
 ##### 4) *Echo reply* taqiqlash (mashina "ping" qilmasligi kerak, ya’ni OUTPUT bloklanishi kerak).
 ##### 5) *Echo reply* ruxsat bering (mashina ping qilishi kerak).
-- Hisobotda har bir mashina uchun */etc/firewall* faylining mazmuni bilan skrinshotlarni joylashtiring.
+![alt text](screenshoot/part4/1.1_ws1.png)
+![alt text](screenshoot/part4/1.2_ws2.png)
 ##### Fayllarni ikkala mashinada `chmod +x /etc/firewall.sh` va `/etc/firewall.sh` buyruqlari bilan ishga tushiring.
-- Hisobotda ikkala faylning ishga tushirilishining skrinshotlarini joylashtiring.
-- Hisobotingizda birinchi va ikkinchi fayllarda qo'llanilgan strategiyalar o'rtasidagi farqni tasvirlab bering.
+![alt text](screenshoot/part4/1.3_ws1_ws2.png)
+
+Birinchi va ikkinchi fayllarda ishlatilgan strategiyalar orasidagi farq shundaki, ws1 kompyuterida biz birinchi navbatda drop qoidasini o‘rnatdik, shuning uchun bu kompyuter ping qilishga javob bermaydi.
 
 #### 4.2. nmap utilitasi
 ##### **ping** qilmaydigan mashinani topish uchun ping buyrug'idan foydalaning, so'ngra **nmap** yordam dasturidan mashina xosti ishlayotganligini ko'rsating.
-*Tekshiring: nmap chiqishi shunday deyishi kerak: `Host is up`*.
-- Hisobotda foydalanilgan **ping** va **nmap** buyruqlarining chaqiruvi va chiqishi bilan skrinshotlarni qo'shing.
+ping yordamida   
+![alt text](screenshoot/part4/2.1_ws1.png)
+![alt text](screenshoot/part4/2.2_ws2.png)
+
+nmap yordamida   
+![alt text](screenshoot/part4/2.3_ws1_nmap.png)
+![alt text](screenshoot/part4/2.4_ws2_nmap.png)
 
 ##### Virtual mashina tasvirlari qoldiqlarini saqlang
 **P.S. Hech qanday holatda Git-ga damplarni saqlamang!**
@@ -196,9 +211,6 @@ iptables -X
 `-` Hozirgacha biz faqat ikkita mashinani uladik, ammo endi butun tarmoqni statik marshrutlash vaqti keldi.
 
 **== Topshiriq ==**
-
-Tarmoq: \
-![part5_network](misc/images/part5_network.png)
 
 ##### Beshta virtual mashinani ko’taring (3 ta ishchi stansiya (ws11, ws21, ws22) va 2 ta router (r1, r2)).
 
